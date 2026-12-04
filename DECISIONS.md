@@ -1,5 +1,27 @@
 # Decisions
 
+## 02/12/2026 : logo placeholder intégré aux sets ❖ Logo (Light, Dark, Mono)
+
+- **Validation** : Axel a validé le template après avoir ajusté l'alignement du wordmark dans la frame de revue : conteneur avec padding-top, wordmark à x=38 et y=8,03 dans un logo de 140×32.
+- **Décision** : nouvelle valeur `entity=placeholder` dans les trois sets, avec 8 variantes par set (24 en tout). Formats : `logo/inline` 140×32, `logo/column` 140×49,66 (baseline ramenée à 140 de large), `wordmark/none` 102×32, `icon/none` 32×32. Apparences brand et neutral pour Light et Dark, black et white pour Mono.
+- **Scalable** : la géométrie ajustée a été recopiée en positions absolues, sans Auto Layout, avec SCALE/SCALE sur tous les calques. L'instance `Icon/Security` masquée de la frame de revue n'a pas été reprise. Test : instance agrandie ×3, tous les calques à ×3 (instance supprimée ensuite).
+- **Token** : nouvelle variable Figma `logo/placeholder/default` (`VariableID:21512:800`, collection `semantics`), alias de `cool-grey/600` en light et de `cool-grey/200` en dark. Scope `SHAPE_FILL`, code syntax `var(--logo-placeholder-default)`. Le placeholder ne dépend donc plus de `logo/comete/subtle`. Brand et neutral utilisent le même token. Mono reste sur `black/100` et `white/100`.
+- **Mise en page** : les sets ont été agrandis (2283 → 2540), ainsi que le fond sombre du set Mono. Un bloc `labels · placeholder` a été ajouté à la colonne « Variant labels ». La frame de revue a été descendue à y=4334 pour ne plus chevaucher le bloc Components.
+
+## 02/12/2026 : logo template neutre (placeholder client) proposé dans Figma, en attente de validation
+
+- **Contexte** : les bases de démo ont besoin d'un logo neutre à la place du logo de la société cliente.
+- **Décision (proposition)** : frame de revue séparée `🧪 Logo template (placeholder client) — à valider` (`21508:800`), page « ❖ Logo », sous le bloc Components. Elle n'est pas encore intégrée aux sets Light/Dark/Mono, Axel doit d'abord la valider.
+- **Dessin** : icône carré arrondi 32×32 (rayon 8) avec un rond évidé au centre. Wordmark « Votre logo » et baseline « VOTRE BASELINE » en Poppins vectorisée. Gabarits alignés sur l'existant : inline 142×32, column 142×48, wordmark 102×32, icon 32×32. Contraintes SCALE/SCALE, pas d'Auto Layout dans les logos (décisions du 09/11 et du 27/11).
+- **Couleurs** : variable `logo/comete/subtle` pour Light et Dark (#596B70 / #D8DEDF selon le mode), `black/100` et `white/100` pour Mono. Un gris neutre évite qu'on confonde le placeholder avec une marque Comète.
+
+## 27/11/2026 : Auto Layout retiré des logos Figma, retour au SCALE/SCALE
+
+- **Contexte** : certains logos de la page « ❖ Logo » (ex. MCE) ne se redimensionnaient plus proportionnellement. 27 composants (Link wordmark, MCE logo, Académie wordmark, sur Light/Dark/Mono) avaient été remis en Auto Layout depuis le 09/11 (ids `19570:*` et `19216:*` récents), et le RootName de MCE était en `CENTER/SCALE`. Dans un frame Auto Layout, les contraintes sont ignorées : le logo ne suit pas le redimensionnement.
+- **Décision** : appliquer la décision du 09/11/2026 à ces composants. Auto Layout retiré (`layoutMode = NONE`, positions et tailles conservées) et contraintes SCALE/SCALE posées sur tous les calques, comme le logo de référence `comete (company)` (`19205:20037`).
+- **Exécuté via MCP Figma** : 215 composants parcourus (sets Light, Dark, Mono, AppIcon, Events). 27 Auto Layout retirés, 47 contraintes corrigées, 0 erreur. Recontrôle : 0 calque non-scale, 0 Auto Layout restant. Test : une instance MCE agrandie ×3 garde ses proportions (instance supprimée ensuite). L'historique de versions Figma permet de revenir en arrière.
+- **Suite, même jour** : Axel a supprimé la dépendance des logos Dark au set supprimé `_Code parts / <LogoProductRootName>` (`19205:21305`). Contrôle : 0 instance des logos Dark ne le référence encore. Le set reste hors canvas et n'est plus utilisé par les logos.
+
 ## 19/11/2026 : peer `@aexae/comete-design-tokens` élargi à `>=0.17.0`
 
 - **Décision** : la peer dependency passe de `^0.17.0` à `>=0.17.0` (package.json et README).
