@@ -36,6 +36,21 @@ export const FALLBACK_COLORS: Record<LogoAppearance, Required<LogoColors>> = {
     gradientDark: "#F8BF01",
     subtle: "#B5C1C4",
   },
+  // Mono : une seule couleur partout, dégradé compris (black/100, white/100).
+  black: {
+    text: "#09090B",
+    icon: "#09090B",
+    gradientLight: "#09090B",
+    gradientDark: "#09090B",
+    subtle: "#09090B",
+  },
+  white: {
+    text: "#FFFFFF",
+    icon: "#FFFFFF",
+    gradientLight: "#FFFFFF",
+    gradientDark: "#FFFFFF",
+    subtle: "#FFFFFF",
+  },
 };
 
 /**

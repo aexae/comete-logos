@@ -1,7 +1,17 @@
 import type { ComponentType, SVGAttributes } from "react";
 
-/** Appearance variant for logos. */
-export type LogoAppearance = "brand" | "neutral" | "inverted";
+/**
+ * Appearance variant for logos. `black` and `white` are the one-colour
+ * versions (Figma set ❖ Logo / Mono): pure black or pure white, no gradient,
+ * identical in both themes. For embroidery, engraving, stamps, one-colour
+ * printing or a photo background.
+ */
+export type LogoAppearance =
+  | "brand"
+  | "neutral"
+  | "inverted"
+  | "black"
+  | "white";
 
 /**
  * Display format: icon only, full logo (icon + wordmark), or wordmark only
@@ -96,3 +106,23 @@ export interface LogoProps extends Omit<SVGAttributes<SVGSVGElement>, "color"> {
 
 /** Registry mapping entities to their logo components. */
 export type LogoRegistry = Record<LogoEntity, ComponentType<LogoProps>>;
+
+/** Événement Comète doté d'un cartouche (Figma set ❖ Logo / Events). */
+export type EventEntity = "club" | "cafe";
+
+/**
+ * Fond sur lequel le cartouche est posé : `light` (contour et texte bleu nuit,
+ * sans fond) ou `dark` (pastille bleu nuit, texte blanc). Fixe, ne suit pas le
+ * thème de la page. Même nom que la propriété Figma `theme`.
+ */
+export type EventLogoTheme = "light" | "dark";
+
+/** Entités qui ont une icône d'application (Figma set ❖ Logo / AppIcon). */
+export type AppIconEntity =
+  | "comete-software"
+  | "ontime"
+  | "link"
+  | "bi"
+  | "mce"
+  | "academie"
+  | "orca";

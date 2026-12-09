@@ -1,5 +1,13 @@
 # Decisions
 
+## 09/12/2026 : Mono, AppIcon et Events dans le paquet (0.16.0)
+
+- **Demande** (Axel) : les sets Figma ❖ Logo / Mono, ❖ Logo / AppIcon et ❖ Logo / Events doivent exister dans Storybook, donc dans le paquet.
+- **Mono** : deux apparences de plus, `black` et `white` (même nom que la propriété Figma `appearance`). Une seule couleur, dégradé compris, corps plein dans les deux thèmes. Primitives `--black-100` et `--white-100`, comme dans Figma.
+- **AppIcon** : composant `AppIcon` (`entity`, `size`). Tuile carrée en `--surface-default`, icône brand de l'entité à 40/64, d'après les variantes Figma (tuile sans arrondi). Pas de variante `placeholder` ni de format icône nue : ceux-là restent `format="icon"` des logos.
+- **Events** : composant `EventLogo` (`event`, `theme`, `size`). `theme` reprend la propriété Figma et désigne le fond sur lequel le cartouche est posé, pas le thème de la page. Texte vectorisé exporté de Figma (`src/event-paths.ts`). Le contour de la variante dark est blanc (`--white-100`) : Figma le lie à `border/inverted`, gris foncé en thème sombre.
+- Les entités `club` et `cafe` des logos (wordmark + suffixe) restent en place : elles ne correspondent plus au set ❖ Logo / Events, voir TODO.
+
 ## 02/12/2026 : logo placeholder intégré aux sets ❖ Logo (Light, Dark, Mono)
 
 - **Validation** : Axel a validé le template après avoir ajusté l'alignement du wordmark dans la frame de revue : conteneur avec padding-top, wordmark à x=38 et y=8,03 dans un logo de 140×32.

@@ -63,7 +63,7 @@ Tous les logos partagent la même interface `LogoProps` :
 
 | Prop | Type | Défaut | Description |
 |---|---|---|---|
-| `appearance` | `"brand" \| "neutral" \| "inverted"` | `"brand"` | Apparence visuelle (`inverted` = sur la surface contraire au thème) |
+| `appearance` | `"brand" \| "neutral" \| "inverted" \| "black" \| "white"` | `"brand"` | Apparence visuelle (`inverted` = sur la surface contraire au thème, `black` et `white` = versions une couleur, set Figma ❖ Logo / Mono) |
 | `format` | `"icon" \| "logo" \| "wordmark"` | `"logo"` | Icône seule, logo complet (icône + wordmark) ou wordmark seul (dessin Figma du wordmark, lettres avec un « o » en anneau, sans icône) |
 | `taglineAlign` | `"none" \| "inline" \| "column"` | `"inline"` | Placement du nom de produit / de la tagline |
 | `size` | `number` | `32` | Hauteur de rendu en pixels — la largeur suit proportionnellement |
@@ -93,6 +93,8 @@ Les apparences appliquent la classe `.comete-logo--{appearance}`, qui mappe des 
 | `brand` | `--logo-comete-default` | `--logo-comete-gradient-{light,dark}` |
 | `neutral` | `--logo-comete-neutral` | aplati sur `--logo-comete-neutral` |
 | `inverted` | `--logo-comete-inverted` | `--logo-comete-gradient-{light,dark}` |
+| `black` | `--black-100` | aplati sur `--black-100` |
+| `white` | `--white-100` | aplati sur `--white-100` |
 
 Le wordmark secondaire (« on time », « bi », …) utilise `--logo-comete-subtle` pour rester visuellement en retrait.
 
@@ -105,6 +107,7 @@ Le SVG embarque deux corps de comète (`.comete-logo__light` multi-tracés, `.co
 | `brand` | LightBody | DarkBody |
 | `neutral` | DarkBody | DarkBody |
 | `inverted` | DarkBody | LightBody |
+| `black`, `white` | DarkBody | DarkBody |
 
 Le thème est piloté par l'attribut `data-theme` sur un ancêtre (typiquement `<html>`), comme pour le reste de l'écosystème.
 
@@ -125,6 +128,23 @@ Le thème est piloté par l'attribut `data-theme` sur un ancêtre (typiquement `
 `subtle` colore le suffixe produit et la signature Comète. S'il est omis, le ton par défaut de l'apparence s'applique : `#596B70` (brand, sur fond blanc), `#224986` (neutral), `#B5C1C4` (inverted, sur fond navy). Un gris unique ne peut pas être lisible sur les deux surfaces.
 
 Les valeurs par défaut (miroir du thème clair) sont exposées dans `src/fallbacks.ts`.
+
+## Icône d'application et cartouche d'événement
+
+```tsx
+import { AppIcon, EventLogo } from "@aexae/comete-logos";
+
+<AppIcon entity="ontime" />                // tuile 64, icône 40 (set Figma ❖ Logo / AppIcon)
+<AppIcon entity="comete-software" size={48} />
+<EventLogo event="club" />                 // contour bleu nuit, pour un fond clair
+<EventLogo event="cafe" theme="dark" />    // pastille bleu nuit, pour un fond sombre
+```
+
+- `AppIcon` : `entity` (`AppIconEntity` : comete-software, ontime, link, bi, mce, academie, orca),
+  `size` (côté de la tuile, 64 par défaut). Tuile en `--surface-default`, icône en apparence brand.
+- `EventLogo` : `event` (`club` ou `cafe`), `theme` (`light` par défaut ou `dark`, selon le fond,
+  indépendant du thème de la page), `size` (hauteur, 69 par défaut). Texte vectorisé exporté de
+  Figma (`src/event-paths.ts`).
 
 ## Parties composables
 

@@ -40,6 +40,28 @@
   --_logo-gradient-dark: var(--logo-comete-gradient-dark);
 }
 
+/* ── Mono (black, white) ────────────────────────────────────────────── */
+/*
+ * Figma set ❖ Logo / Mono : une seule couleur, sans dégradé ni nuance, la même
+ * dans les deux thèmes (primitives black/100 et white/100). Le dégradé de la
+ * comète prend aussi cette couleur, d'où le corps plein (DarkBody) plus bas.
+ */
+.comete-logo--black {
+  --_logo-text: var(--black-100);
+  --_logo-icon: var(--black-100);
+  --_logo-subtle: var(--black-100);
+  --_logo-gradient-light: var(--black-100);
+  --_logo-gradient-dark: var(--black-100);
+}
+
+.comete-logo--white {
+  --_logo-text: var(--white-100);
+  --_logo-icon: var(--white-100);
+  --_logo-subtle: var(--white-100);
+  --_logo-gradient-light: var(--white-100);
+  --_logo-gradient-dark: var(--white-100);
+}
+
 /* ══════════════════════════════════════════════════════════════════════
    Light/dark SVG body switching
    ──────────────────────────────────────────────────────────────────────
@@ -88,6 +110,17 @@
   display: block;
 }
 
+/* Mono: always DarkBody (evenodd compound, solid fill), whatever the theme */
+.comete-logo--black .comete-logo__light,
+.comete-logo--white .comete-logo__light {
+  display: none;
+}
+
+.comete-logo--black .comete-logo__dark,
+.comete-logo--white .comete-logo__dark {
+  display: block;
+}
+
 /* Inverted: always DarkBody (evenodd compound, gradient fill) */
 .comete-logo--inverted .comete-logo__light {
   display: none;
@@ -121,4 +154,28 @@
 
 [data-theme="dark"] .comete-logo--inverted .comete-logo__dark {
   display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   EventLogo — cartouche des événements (Figma set ❖ Logo / Events)
+   ──────────────────────────────────────────────────────────────────────
+   Couleurs fixes, indépendantes du thème de la page : le choix light/dark
+   se fait par la prop `theme`, selon le fond sur lequel le cartouche est posé.
+   Figma lie le contour de la variante dark à `border/inverted`, qui devient
+   gris foncé en thème sombre : on garde ici le blanc, seul lisible sur la
+   pastille bleu nuit.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.comete-event--light {
+  --_event-background: transparent;
+  --_event-border: var(--comete-blue-950);
+  --_event-category: var(--comete-blue-950);
+  --_event-name: var(--comete-blue-950);
+}
+
+.comete-event--dark {
+  --_event-background: var(--comete-blue-950);
+  --_event-border: var(--white-100);
+  --_event-category: var(--comete-blue-100);
+  --_event-name: var(--white-100);
 }

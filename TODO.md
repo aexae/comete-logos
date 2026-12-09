@@ -1,5 +1,14 @@
 # TODO
 
+## Mono, AppIcon, Events (09/12/2026, 0.16.0)
+
+- **Entités `club` et `cafe` en double** : elles se dessinent en wordmark « comète » + suffixe, alors que Figma n'a plus que le cartouche ❖ Logo / Events. Déprécier ces entités au profit d'`EventLogo`, ou les retirer à la prochaine version majeure.
+- **Contour du cartouche dark lié à `border/inverted` dans Figma** : en thème sombre il devient gris foncé sur la pastille bleu nuit. Le relier à `white/100` dans Figma, comme le texte.
+- **Texte d'`EventLogo` figé** : les noms sont des tracés exportés. Un nouvel événement demande un export Figma et une entrée dans `EVENT_NAME_PATHS`. Aucun script ne réexporte les tracés.
+- **`placeholder` absent du code** (toujours) : Mono a une variante `entity=placeholder`, pas le paquet.
+- **En-tête « Auto-generated » de `logos.css`** : aucun générateur n'existe dans le dépôt, le fichier est édité à la main. Corriger l'en-tête ou versionner le générateur.
+- **Pas de test** dans le paquet : les nouveaux composants ne sont vérifiés que par le build, le typage et un rendu visuel ponctuel.
+
 ## Logo template placeholder client (02/12/2026)
 
 - **[Fait le 02/12/2026]** Variantes `entity=placeholder` intégrées aux sets Light, Dark et Mono, avec la variable dédiée `logo/placeholder/default`.
