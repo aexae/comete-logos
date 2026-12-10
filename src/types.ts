@@ -36,7 +36,9 @@ export type LogoSuffix = LogoTaglineAlign;
 export type LogoEntity =
   | "academie"
   | "bi"
+  /** @deprecated Café Comète est un événement : utiliser `<EventLogo event="cafe" />`. */
   | "cafe"
+  /** @deprecated Comète Club est un événement : utiliser `<EventLogo event="club" />`. */
   | "club"
   /** Comète, the company (wordmark + tagline). */
   | "comete-company"

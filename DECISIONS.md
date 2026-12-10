@@ -1,5 +1,10 @@
 # Decisions
 
+## 10/12/2026 : `club` et `cafe` dépréciés (0.17.0)
+
+- **Demande** (Axel) : déprécier les deux variantes. Le Club et le Café sont des événements, leur logo est le cartouche `EventLogo`.
+- **Décision** : entités `club` et `cafe` de `LogoEntity` et composants `Club` et `CafeComete` marqués `@deprecated`, toujours rendus. Retrait à la prochaine version majeure.
+
 ## 09/12/2026 : Mono, AppIcon et Events dans le paquet (0.16.0)
 
 - **Demande** (Axel) : les sets Figma ❖ Logo / Mono, ❖ Logo / AppIcon et ❖ Logo / Events doivent exister dans Storybook, donc dans le paquet.

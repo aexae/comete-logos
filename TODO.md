@@ -2,7 +2,7 @@
 
 ## Mono, AppIcon, Events (09/12/2026, 0.16.0)
 
-- **Entités `club` et `cafe` en double** : elles se dessinent en wordmark « comète » + suffixe, alors que Figma n'a plus que le cartouche ❖ Logo / Events. Déprécier ces entités au profit d'`EventLogo`, ou les retirer à la prochaine version majeure.
+- ~~**Entités `club` et `cafe` en double**~~ (dépréciées en 0.17.0, retrait à la prochaine majeure) : elles se dessinent en wordmark « comète » + suffixe, alors que Figma n'a plus que le cartouche ❖ Logo / Events. Déprécier ces entités au profit d'`EventLogo`, ou les retirer à la prochaine version majeure.
 - **Contour du cartouche dark lié à `border/inverted` dans Figma** : en thème sombre il devient gris foncé sur la pastille bleu nuit. Le relier à `white/100` dans Figma, comme le texte.
 - **Texte d'`EventLogo` figé** : les noms sont des tracés exportés. Un nouvel événement demande un export Figma et une entrée dans `EVENT_NAME_PATHS`. Aucun script ne réexporte les tracés.
 - **`placeholder` absent du code** (toujours) : Mono a une variante `entity=placeholder`, pas le paquet.

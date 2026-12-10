@@ -43,8 +43,8 @@ La feuille de style est importée automatiquement par le barrel export : aucun i
 | `Bi` | Comète BI | `bi` |
 | `Mce` | Comète MCE | `mce` |
 | `Academie` | Comète Académie | `academie` |
-| `Club` | Comète Club | `club` |
-| `CafeComete` | Café Comète | `cafe` |
+| `Club` | Comète Club, **déprécié** : utiliser `<EventLogo event="club" />` | `club` |
+| `CafeComete` | Café Comète, **déprécié** : utiliser `<EventLogo event="cafe" />` | `cafe` |
 
 ### Registry dynamique
 
