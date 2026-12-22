@@ -15,6 +15,7 @@
 - **Frame de revue à supprimer** : `21508:800` (y=4334) ne sert plus. Elle utilise encore `logo/comete/subtle`.
 - **Token absent du code** : `--logo-placeholder-default` n'existe pas encore dans `comete-design-tokens` (`tokens/theme/light.json` → `{cool-grey.600}`, `dark.json` → `{cool-grey.200}`). Tant qu'il manque, le code syntax Figma pointe vers une variable CSS inexistante.
 - **Libellé orca mal nommé** : dans « Variant labels », le bloc orca s'appelle `labels · academie` (`19686:4527`). Il fait doublon de nom avec le vrai bloc académie.
+- **AppIcon placeholder (13/12/2026)** : la tuile utilise le fond `surface/default` des autres AppIcons, alors que l'icône placeholder est grise. Sur un écran d'accueil ou un dock sombre, le contraste reste à vérifier. Par ailleurs, le groupe masqué « gabarit des appicons » (`21111:6654`) traîne dans le conteneur du set : à supprimer s'il ne sert plus.
 - **Library à publier** : les nouvelles variantes et la variable ne seront visibles dans les fichiers consommateurs qu'après publication de la librairie Figma. Lancer l'audit des contraintes avant.
 - **Code non aligné** : le paquet ne connaît pas d'entité `placeholder` (`src/types.ts`, `layout-data.ts`, chemins SVG). Si le template doit sortir côté React, il faudra exporter les vecteurs et ajouter l'entité.
 - **Contraste Light** : #596B70 sur blanc fait environ 5,6:1, donc lisible. En revanche, sur les fonds gris clairs des bases de démo, le placeholder peut paraître terne. À vérifier en situation.
@@ -81,3 +82,13 @@
   viewBox) sont saisies a la main. Une faute de frappe passerait les tests
   (aucun test ne verifie que le ratio declare egale le ratio du viewBox).
   Envisager un test unitaire de non-regression.
+
+## Dépendances et Renovate (évaluation du 04/12/2026)
+
+Ticket Jira : PUIX-108.
+
+- [ ] **Peer `@aexae/comete-design-tokens >=0.17.0` sans borne haute** : Renovate ne signalera rien, puisque toute version satisfait la plage. Un renommage cassant ne serait détecté nulle part.
+- [ ] **`fix_variations.py` à la racine, hors de `tools/`** : il n'est couvert par aucun gestionnaire de dépendances.
+- [ ] **Renovate inactif dans le design system** : le préalable à tout déploiement. Cause probable : app non installée, ou pas d'accès au registre privé `npm.pkg.github.com` (il faut un `hostRules` avec un PAT classique `read:packages`, chiffré).
+- [ ] **Preset partagé** : une seule config pour les 5 dépôts (planification hebdo, devDependencies non majeures groupées et fusionnées automatiquement si la CI passe, majeures manuelles, `minimumReleaseAge` de 3 jours, `helpers:pinGitHubActionDigests`, `lockFileMaintenance` mensuel). La fusion automatique suppose une CI obligatoire sur `main`, ce qui reste à vérifier.
+- [ ] **Actions GitHub non épinglées par SHA** (`@v5`) : c'est un risque pour la chaîne d'approvisionnement, surtout dans `publish.yml` qui détient le jeton de publication.
