@@ -1,5 +1,10 @@
 # Decisions
 
+## 13/12/2026 : placeholder ajouté au set ❖ Logo / AppIcon
+
+- **Décision** : nouvelle variante `entity=placeholder` (`22142:723`) dans `❖ Logo / AppIcon`, construite comme les autres. C'est un clone de la variante orca : tuile 64×64 au fond `surface/default`, rayon 14, sans Auto Layout. Elle contient une instance de `entity=placeholder, appearance=brand, format=icon, align=none` du set Light, en 40×40 centrée et SCALE/SCALE. La couleur vient donc de `logo/placeholder/default` et suit la source unique du set Light.
+- **Mise en page** : le set était en largeur fixe (592), ce qui coupait la nouvelle tuile. Il est passé en largeur ajustée au contenu (658). La légende liste maintenant `orca` (qui manquait) et `placeholder`.
+
 ## 10/12/2026 : `club` et `cafe` dépréciés (0.17.0)
 
 - **Demande** (Axel) : déprécier les deux variantes. Le Club et le Café sont des événements, leur logo est le cartouche `EventLogo`.
@@ -53,13 +58,13 @@
   - **Source Figma** (page "❖ Logo") : cassee. ~700 noeuds de contenu avec des
     contraintes autres que SCALE/SCALE (dominant `CENTER/SCALE`). Les composants
     ne sont pas en Auto Layout, donc les contraintes pilotent le redimensionnement :
-    tirer un coin deforme le dessin.
+    tirer un coin déforme le dessin.
 - **Decision** :
   - Correctif applique directement dans Figma via le **serveur MCP officiel**
     (`use_figma`, API Plugin), a la demande explicite d'Axel. L'API REST Figma
     etant en lecture seule, elle n'a servi qu'a l'audit.
-  - Correctif minimal (SCALE/SCALE) retenu plutot qu'une refonte Auto Layout,
-    conformement a la demande ("scale/scale"). La piste Auto Layout reste
+  - Correctif minimal (SCALE/SCALE) retenu plutôt qu'une refonte Auto Layout,
+    conformément a la demande ("scale/scale"). La piste Auto Layout reste
     consignee dans TODO.md pour arbitrage design.
   - Outils conserves dans le repo : `tools/audit-figma-constraints.mjs` (audit
     lecture seule reproductible) et `tools/figma-fix-logo-constraints.js`
@@ -67,21 +72,21 @@
 - **Execute le 06/11/2026** (via MCP officiel) :
   - Passe 1 (8 sets de la page "❖ Logo") : 848 noeuds mis en SCALE/SCALE. 259
     "erreurs" attendues = vecteurs dans des instances (non surchargeables), qui
-    heritent de leurs masters.
+    héritent de leurs masters.
   - Passe 2 (vrais masters de geometrie, sur une autre page) : les logos Dark
     instancient `_Code parts / <LogoProductIcon|RootName|Suffix>`
     (`19205:21110`, `19205:21305`, `19205:21347`) dont les vecteurs ne sont pas
     surchargeables depuis une instance. 474 noeuds mis en SCALE/SCALE, 0 erreur.
   - **Verification** : l'audit REST tombe a **0** noeud non-scale sur les 8 sets
     (Light/Dark/Mono/AppIcon/Events + `_LogoEntity*`). Test visuel : instance
-    `ontime` logo inline redimensionnee x5 (286x32 -> 1430x160), ratio inchange
-    (8.9375), aucune deformation ; instance de test supprimee.
+    `ontime` logo inline redimensionnée x5 (286x32 -> 1430x160), ratio inchangé
+    (8.9375), aucune deformation ; instance de test supprimée.
   - Historique de versions Figma disponible pour rollback si besoin.
 
 ## 09/11/2026 : SCALE/SCALE conserve, pas de passage en Auto Layout
 
 - **Contexte** : demande d'evaluer le passage des logos en Auto Layout (piste
-  laissee ouverte dans TODO.md le 06/11/2026).
+  laissée ouverte dans TODO.md le 06/11/2026).
 - **Constat** : Auto Layout ne met pas le contenu a l'echelle, il le reagence
   (gaps, alignement, hug/fill). Tirer un coin d'un frame Auto Layout redistribue
   l'espace au lieu de scaler proportionnellement. Cela aurait regresse le
